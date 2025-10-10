@@ -7,7 +7,7 @@ authors = [
 ]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.9,<4.0"
+requires-python = ">=3.11,<4.0"
 dependencies = [
     "pelican (>=4.11.0,<5.0.0)",
     "requests (>=2.32.5,<3.0.0)"
