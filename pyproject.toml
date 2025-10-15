@@ -34,6 +34,24 @@ packages = [
 ]
 
 
+[tool.ruff.per-file-target-version]
+"pelican/plugins/mastodon_comments/mastodon_comments.py" = "py312"
+
+
+[[tool.mypy.overrides]]
+module = ["pelican.*"]
+follow_untyped_imports = true
+
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "mypy (>=1.18.2,<2.0.0)",
+    "types-requests (>=2.32.4.20250913,<3.0.0.0)",
+    "pytest (>=8.4.2,<9.0.0)",
+    "black (>=25.9.0,<26.0.0)",
+    "ruff (>=0.14.0,<0.15.0)"
+]
