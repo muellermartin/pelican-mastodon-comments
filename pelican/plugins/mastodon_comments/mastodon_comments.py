@@ -66,11 +66,13 @@ def create_mastodon_comments(content):
 def mastodon_status_metadata(generator, metadata):
     if "mastodon_status" in metadata:
         mastodon_status = metadata["mastodon_status"]
-        logger.debug(f"{metadata['title']}: {mastodon_status}")
+        logger.info(
+            f"Found Mastodon status URL for '{metadata['title']}': {mastodon_status}"
+        )
         global mastodon_comments
         mastodon_comments = get_mastodon_status_comments(mastodon_status)
     else:
-        logger.debug(f"No mastodon status in article {metadata['title']}")
+        logger.info(f"No Mastodon status URL for '{metadata['title']}'")
 
 
 def generate_mastodon_comments(generators):
